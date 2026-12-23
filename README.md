@@ -71,10 +71,4 @@ Do not perform blocking teardown under the Windows loader lock or destroy the Ke
 
 Provide a `LogSink` to receive registration, lifecycle, and failure messages. `dump_registry()` reports registered hook metadata and active-call counts. `active_calls(id)` returns zero after removal.
 
-## Repository metadata
 
-Suggested GitHub description: `A lightweight, game-agnostic hook runtime and microkernel for offline single-player modding.`
-
-Suggested topics: `cpp`, `hooking`, `modding`, `reverse-engineering`, `single-player`, `microkernel`.
-
-Replace `<Your Name>` in `LICENSE` before publication.
