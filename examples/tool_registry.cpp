@@ -1,0 +1,4 @@
+#include "kernel/kernel.hpp"
+#include <iostream>
+// Minimal tools/list and tools/call projection using only the public Port API.
+int main(){using namespace knl;auto kernel=Kernel::create();for(auto spec:standard_ports()){if(spec.name=="native")spec.schema=R"({"functions":[{"name":"Bar","args":[]}],"version":"1.0.0"})";kernel->declare_port(std::move(spec));}auto provider=kernel->register_hook({"Bar","ExampleModule!Bar","platform-default","Value()","native"},[](auto const&){return Value{"Bar called"};});if(!provider||!kernel->boot())return 1;std::cout<<"tools/list\n";for(const auto& port:kernel->ports())std::cout<<port.name<<' '<<port.version<<' '<<port.schema<<'\n';std::cout<<"tools/call Bar\n";auto view=kernel->port_view("native",0);Value result;const bool called=kernel->port_invoke(view,"Bar",{},result);if(called)std::cout<<result.text<<'\n';kernel->shutdown();return called?0:1;}

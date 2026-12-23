@@ -1,0 +1,8 @@
+add_executable(kernel_tests kernel_tests.cpp)
+target_link_libraries(kernel_tests PRIVATE kernel Threads::Threads)
+if(MSVC)
+  target_compile_options(kernel_tests PRIVATE /UNDEBUG)
+else()
+  target_compile_options(kernel_tests PRIVATE -UNDEBUG)
+endif()
+add_test(NAME kernel_tests COMMAND kernel_tests)
